@@ -6,6 +6,11 @@ Required:
     - group_name
     - resource_group_name
     - user_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -13,6 +18,11 @@ EOT
     group_name          = string
     resource_group_name = string
     user_id             = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
